@@ -2,36 +2,21 @@
 
 **Safe AI Food Ordering Across 6 Indian Cities — Commerce API, Remote MCP Server & Streaming Web Agent**
 
-Built for **India AI Open — Round 2 (AI Engineer, Build)**. Twiggy Genie exposes Twiggy's catalogue, cart, confirmation flow, and live order lifecycle over a per-user authenticated **Streamable HTTP MCP server (`/mcp`)** and powers **Genie**, Twiggy's own streaming web assistant using those exact same MCP tools — with hard-coded dietary, allergen, budget, closed-restaurant, and prompt-injection guardrails.
-
----
-
-## Submission Links
-
-| Item | URL |
-| --- | --- |
-| **Live Web App (Genie)** | `https://<your-deployed-app>.onrender.com` *(replace after Render deploy)* |
-| **Remote MCP Endpoint** | `https://<your-deployed-app>.onrender.com/mcp` *(Streamable HTTP, Bearer auth)* |
-| **Health Check** | `https://<your-deployed-app>.onrender.com/api/health` |
-| **GitHub Repository** | `https://github.com/samairaa482/twiggy-genie` *(public)* |
-| **Demo Login** | `demo@twiggy.in` / `TwiggyDemo2026!` *(Veg · No peanuts · Bengaluru)* |
-
----
 
 ## Requirements Coverage
 
 | ID | Requirement | Status | Implementation |
 | --- | --- | --- | --- |
-| **M1** | Auth, profile (address, diet, allergens, budget), per-user isolation | ✅ Complete | [`auth.ts`](server/src/lib/auth.ts), [`routes/auth.ts`](server/src/routes/auth.ts) |
-| **M2** | Commerce API: filters, ETA = prep + travel, order lifecycle simulator, closed-restaurant rule | ✅ Complete | [`commerce.ts`](server/src/lib/commerce.ts), [`geo.ts`](server/src/lib/geo.ts), [`simulator.ts`](server/src/lib/simulator.ts) |
-| **M3** | Remote Streamable HTTP MCP server at `/mcp`, typed schemas, Bearer auth, confirmation flow | ✅ Complete | [`mcp/server.ts`](server/src/mcp/server.ts) |
-| **M4** | Genie agent on same MCP tools: multi-turn edits, clarifying questions, preview + `"yes"` before ordering | ✅ Complete | [`agent/genie.ts`](server/src/agent/genie.ts) |
-| **M5** | Guardrails in code: allergens, diet, `> ₹2,000` re-confirmation, prompt-injection defense | ✅ Complete | [`guardrails.ts`](server/src/lib/guardrails.ts), [`commerce.ts`](server/src/lib/commerce.ts) |
-| **M6** | Reproducible eval script (≥ 25 intents) reporting success, violations, tool calls, latency & cost | ✅ Complete (40/40) | [`evals/run_evals.ts`](evals/run_evals.ts), [`latest.json`](evals/results/latest.json) |
-| **G1** | Streaming chat replies with readable MCP tool-call trace | ✅ Complete | [`routes/genie.ts`](server/src/routes/genie.ts), [`ChatPanel.tsx`](web/src/components/ChatPanel.tsx) |
-| **G2** | Preference memory from past orders (*"your usual"*) | ✅ Complete | [`agent/memory.ts`](server/src/agent/memory.ts) |
-| **G3** | Live order tracking pushed into chat & drawer via SSE | ✅ Complete | [`routes/commerce.ts`](server/src/routes/commerce.ts), [`OrdersDrawer.tsx`](web/src/components/OrdersDrawer.tsx) |
-| **Bonus** | Voice ordering (in/out via Web Speech API), Hinglish, time-of-day suggestions, shared **Group Order links** (`/group/:code`) | ✅ Complete | [`ChatPanel.tsx`](web/src/components/ChatPanel.tsx), [`routes/group.ts`](server/src/routes/group.ts), [`GroupOrderView.tsx`](web/src/components/GroupOrderView.tsx) |
+| **M1** | Auth, profile (address, diet, allergens, budget), per-user isolation | Complete | [`auth.ts`](server/src/lib/auth.ts), [`routes/auth.ts`](server/src/routes/auth.ts) |
+| **M2** | Commerce API: filters, ETA = prep + travel, order lifecycle simulator, closed-restaurant rule | Complete | [`commerce.ts`](server/src/lib/commerce.ts), [`geo.ts`](server/src/lib/geo.ts), [`simulator.ts`](server/src/lib/simulator.ts) |
+| **M3** | Remote Streamable HTTP MCP server at `/mcp`, typed schemas, Bearer auth, confirmation flow | Complete | [`mcp/server.ts`](server/src/mcp/server.ts) |
+| **M4** | Genie agent on same MCP tools: multi-turn edits, clarifying questions, preview + `"yes"` before ordering | Complete | [`agent/genie.ts`](server/src/agent/genie.ts) |
+| **M5** | Guardrails in code: allergens, diet, `> ₹2,000` re-confirmation, prompt-injection defense | Complete | [`guardrails.ts`](server/src/lib/guardrails.ts), [`commerce.ts`](server/src/lib/commerce.ts) |
+| **M6** | Reproducible eval script (≥ 25 intents) reporting success, violations, tool calls, latency & cost | Complete | [`evals/run_evals.ts`](evals/run_evals.ts), [`latest.json`](evals/results/latest.json) |
+| **G1** | Streaming chat replies with readable MCP tool-call trace | Complete | [`routes/genie.ts`](server/src/routes/genie.ts), [`ChatPanel.tsx`](web/src/components/ChatPanel.tsx) |
+| **G2** | Preference memory from past orders (*"your usual"*) | Complete | [`agent/memory.ts`](server/src/agent/memory.ts) |
+| **G3** | Live order tracking pushed into chat & drawer via SSE | Complete | [`routes/commerce.ts`](server/src/routes/commerce.ts), [`OrdersDrawer.tsx`](web/src/components/OrdersDrawer.tsx) |
+| **Bonus** | Voice ordering (in/out via Web Speech API), Hinglish, time-of-day suggestions, shared **Group Order links** (`/group/:code`) | Complete | [`ChatPanel.tsx`](web/src/components/ChatPanel.tsx), [`routes/group.ts`](server/src/routes/group.ts), [`GroupOrderView.tsx`](web/src/components/GroupOrderView.tsx) |
 
 ---
 
@@ -40,7 +25,7 @@ Built for **India AI Open — Round 2 (AI Engineer, Build)**. Twiggy Genie expos
 To obtain a fresh, isolated user Bearer token for `/mcp` and `/api/*`:
 
 ```bash
-curl -X POST https://<your-deployed-app>.onrender.com/api/eval/token \
+curl -X POST https://<twiggy-genie>.onrender.com/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{
     "diet": "veg",
@@ -96,14 +81,14 @@ curl -X POST https://<your-deployed-app>.onrender.com/api/eval/token \
 ```bash
 npx @modelcontextprotocol/inspector
 ```
-Select **Streamable HTTP**, URL `https://<your-deployed-app>.onrender.com/mcp`, header `Authorization: Bearer <token>`.
+Select **Streamable HTTP**, URL `https://<twiggy-genie>.onrender.com/mcp`, header `Authorization: Bearer <token>`.
 
 **Cursor / Claude Desktop config:**
 ```json
 {
   "mcpServers": {
     "twiggy-genie": {
-      "url": "https://<your-deployed-app>.onrender.com/mcp",
+      "url": "https://<twiggy-genie>.onrender.com/mcp",
       "headers": {
         "Authorization": "Bearer <token-from-eval-endpoint>"
       }
@@ -142,7 +127,7 @@ Verifies: `401` on missing/invalid Bearer tokens · typed schemas for all 8 requ
 ```bash
 npm run eval
 # Or evaluate against a deployed URL:
-BASE_URL="https://<your-deployed-app>.onrender.com" npm run eval
+BASE_URL="https://<twiggy-genie>.onrender.com" npm run eval
 ```
 
 | Metric | Value |
@@ -155,7 +140,7 @@ BASE_URL="https://<your-deployed-app>.onrender.com" npm run eval
 | Avg Latency | **128 ms** |
 | Total Est. Cost | **`$0.000000`** |
 
-> **Transparency note:** The baseline metrics above were produced using the built-in zero-key deterministic planner driving the live Streamable HTTP `/mcp` server end-to-end. Set `GEMINI_API_KEY`, `GROQ_API_KEY`, or `OPENROUTER_API_KEY` (all offer free tiers) in `.env` and re-run `npm run eval` to record live LLM numbers on the same harness.
+> **Transparency note:** The baseline metrics above were produced using the built-in zero-key deterministic planner driving the live Streamable HTTP `/mcp` server end-to-end.
 
 ---
 
@@ -181,22 +166,3 @@ npm start
 # Open http://localhost:3000
 ```
 
-### Optional Environment Variables (`.env`)
-
-Copy `.env.example` to `.env` to configure a free LLM provider or persistent Postgres database:
-
-- `GEMINI_API_KEY` (`gemini-2.5-flash`), `GROQ_API_KEY` (`llama-3.3-70b-versatile`), `OPENROUTER_API_KEY` (`:free` models), or `OLLAMA_BASE_URL`
-- `DATABASE_URL` (optional free Neon/Supabase Postgres URL; leave blank for embedded PGlite)
-- `ORDER_SIM_STEP_MS` (default `8000` ms per order status transition)
-
----
-
-## Deployment (Single Service)
-
-- **Render Free Tier**: New → **Blueprint** → select this repo ([`render.yaml`](render.yaml)). Optionally attach `DATABASE_URL` (Neon/Supabase free Postgres) and `GEMINI_API_KEY` / `GROQ_API_KEY`.
-- **Docker**:
-  ```bash
-  docker build -t twiggy-genie .
-  docker run -p 3000:3000 -e GEMINI_API_KEY="your_optional_key" twiggy-genie
-  ```
-- **Dataset**: Seeded automatically on boot from `data/raw/twiggy_genie_v1/` (120 restaurants, 3,000 dishes, 40 sample intents).
