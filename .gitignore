@@ -1,0 +1,13 @@
+node_modules/
+dist/
+web/dist/
+server/dist/
+.env
+.env.local
+.env.*.local
+data/pglite/
+server/data/pglite/
+evals/results/
+*.log
+.DS_Store
+Thumbs.db

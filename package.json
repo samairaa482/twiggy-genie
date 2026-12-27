@@ -1,0 +1,19 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Twiggy Commerce API, Remote MCP Server, and Genie AI Ordering Assistant",
+  "type": "module",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix web",
+    "dev:server": "npm run dev --prefix server",
+    "dev:web": "npm run dev --prefix web",
+    "build:server": "npm run build --prefix server",
+    "build:web": "npm run build --prefix web",
+    "build": "npm run build:web && npm run build:server",
+    "start": "npm run start --prefix server",
+    "seed": "npm run seed --prefix server",
+    "test:security": "npm run test:security --prefix server",
+    "eval": "npm run eval --prefix server"
+  }
+}
